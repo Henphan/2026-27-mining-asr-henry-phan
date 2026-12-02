@@ -74,7 +74,9 @@ def main():
 
     # Step 5: save + inspect
     RESULTS_DIR.mkdir(exist_ok=True)
-    out_path = RESULTS_DIR / f"baseline_{args.model.split('/')[-1]}.csv"
+    # n and seed in the name so runs with different settings never overwrite each other.
+    model_name = args.model.split("/")[-1]
+    out_path = RESULTS_DIR / f"baseline_{model_name}_n{args.n}_seed{args.seed}.csv"
     df.to_csv(out_path, index=False)
 
     print(f"\n=== {args.model} on {len(df)} test-clean clips ===")
